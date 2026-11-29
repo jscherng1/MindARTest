@@ -26,17 +26,36 @@ function createObject() {
   return group;
 }
 
+function createDebugObject() {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(.7, .7, .7),
+    new THREE.MeshBasicMaterial({ color: 0xff1744, wireframe: false })
+  );
+  mesh.position.set(0, 0, .15);
+  return mesh;
+}
+
 async function startAR() {
   startButton.disabled = true;
   status.textContent = '正在啟動相機…';
   try {
     mindar = new MindARThree({ container: document.querySelector('#ar-container'), imageTargetSrc: './assets/card.mind' });
     const { renderer, scene, camera } = mindar;
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.position = 'absolute';
+    renderer.domElement.style.zIndex = '2';
     scene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 2));
     const anchor = mindar.addAnchor(0);
     const object = createObject();
+    const debugObject = createDebugObject();
     anchor.group.add(object);
-    anchor.onTargetFound = () => { hint.textContent = '已辨識！3D 物件會跟著圖片移動'; };
+    anchor.group.add(debugObject);
+    anchor.onTargetFound = () => {
+      anchor.group.visible = true;
+      object.visible = true;
+      debugObject.visible = true;
+      hint.textContent = '已辨識！紅色方塊與 3D 物件應該出現在圖片上';
+    };
     anchor.onTargetLost = () => { hint.textContent = '將鏡頭對準測試圖片'; };
     await mindar.start();
     document.body.classList.add('ar-active');
