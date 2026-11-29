@@ -7,64 +7,32 @@ const status = document.querySelector('#status');
 const hint = document.querySelector('#hint');
 let mindar;
 
-function createObject() {
-  const group = new THREE.Group();
-  // MeshNormalMaterial 不依賴燈光，能在不同手機上穩定顯示高對比 3D 物件。
-  const mesh = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(.48, 1),
-    new THREE.MeshNormalMaterial()
-  );
-  mesh.position.y = .16;
-  group.add(mesh);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .045, 16, 64), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-  ring.rotation.x = Math.PI / 2;
-  group.add(ring);
-  group.userData.animate = (time) => {
-    mesh.rotation.x = time * .001;
-    mesh.rotation.y = time * .0014;
-    ring.rotation.z = time * .001;
-  };
-  return group;
-}
-
-function createDebugObject() {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(.7, .7, .7),
-    new THREE.MeshBasicMaterial({ color: 0xff1744, wireframe: false })
-  );
-  mesh.position.set(0, 0, .15);
-  return mesh;
-}
-
 async function startAR() {
   startButton.disabled = true;
   status.textContent = '正在啟動相機…';
   try {
-    mindar = new MindARThree({ container: document.querySelector('#ar-container'), imageTargetSrc: './assets/rose.mind' });
+    mindar = new MindARThree({
+      container: document.querySelector('#ar-container'),
+      imageTargetSrc: './assets/rose.mind',
+      filterMinCF: 0.0001,
+      filterBeta: 0.001,
+    });
     const { renderer, scene, camera } = mindar;
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.position = 'absolute';
     renderer.domElement.style.zIndex = '2';
     scene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 2));
     const anchor = mindar.addAnchor(0);
-    const object = createObject();
-    const debugObject = createDebugObject();
-    anchor.group.add(object);
-    anchor.group.add(debugObject);
-    object.visible = false;
-    debugObject.visible = false;
     const model = await new FBXLoader().loadAsync('./assets/Northern%20Soul%20Spin.fbx');
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     model.position.sub(center);
     model.scale.setScalar(1.1 / Math.max(size.x, size.y, size.z));
-    model.position.y = .15;
+    model.position.y = 0;
     anchor.group.add(model);
     anchor.onTargetFound = () => {
       anchor.group.visible = true;
-      object.visible = true;
-      debugObject.visible = true;
       model.visible = true;
       hint.textContent = '已辨識！紅色方塊與 3D 物件應該出現在圖片上';
     };
@@ -73,8 +41,7 @@ async function startAR() {
     document.body.classList.add('ar-active');
     status.textContent = 'AR 已啟動';
     renderer.setAnimationLoop((time) => {
-      object.userData.animate(time);
-      model.rotation.y = time * .0006;
+      model.rotation.y = time * .00035;
       renderer.render(scene, camera);
     });
   } catch (error) {
