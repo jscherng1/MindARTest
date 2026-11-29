@@ -14,8 +14,9 @@ async function startAR() {
     mindar = new MindARThree({
       container: document.querySelector('#ar-container'),
       imageTargetSrc: './assets/rose.mind',
-      filterMinCF: 0.0001,
-      filterBeta: 0.001,
+      // One Euro filter：降低微小追蹤誤差，同時保留可接受的跟手速度。
+      filterMinCF: 0.001,
+      filterBeta: 10,
     });
     const { renderer, scene, camera } = mindar;
     renderer.setClearColor(0x000000, 0);
