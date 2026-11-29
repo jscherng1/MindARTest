@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MindAR 圖片辨識測試</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <p class="eyebrow">MINDAR IMAGE TRACKING</p>
+      <h1>掃描圖片，讓 3D 物件出現</h1>
+      <p class="intro">允許相機權限後，把鏡頭對準下方的測試圖片。這個頁面可直接在 Android 或 iPhone 的瀏覽器執行。</p>
+      <button id="startButton">啟動 AR 相機</button>
+      <p id="status" class="status">尚未啟動</p>
+      <section class="target-card">
+        <p>測試圖片</p>
+        <img src="./assets/card.png" alt="MindAR 測試目標圖片" />
+        <small>請把整張圖片放入鏡頭畫面中</small>
+      </section>
+    </main>
+    <div id="ar-container"></div>
+    <div id="hint" class="hint">將鏡頭對準測試圖片</div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

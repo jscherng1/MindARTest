@@ -1,0 +1,19 @@
+:root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, "Noto Sans TC", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: #0b1020; color: #f5f7ff; }
+.panel { position: relative; z-index: 2; width: min(92vw, 560px); margin: 0 auto; padding: 8vh 0 4vh; }
+.eyebrow { color: #82e6c5; font-size: .76rem; letter-spacing: .16em; }
+h1 { margin: 10px 0 12px; font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.08; }
+.intro { color: #b8c1d9; line-height: 1.7; }
+button { width: 100%; border: 0; border-radius: 14px; padding: 16px; margin: 20px 0 10px; background: #82e6c5; color: #07120f; font-size: 1rem; font-weight: 800; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+.status { min-height: 1.4em; color: #82e6c5; }
+.target-card { margin-top: 28px; padding: 16px; border: 1px solid #293450; border-radius: 18px; background: #111a31; text-align: center; }
+.target-card p { margin-top: 0; color: #dce4fb; font-weight: 700; }
+.target-card img { width: min(100%, 330px); display: block; margin: 0 auto 10px; border-radius: 8px; }
+.target-card small { color: #9ba8c5; }
+#ar-container { position: fixed; inset: 0; z-index: 1; display: none; }
+#ar-container video, #ar-container canvas { width: 100% !important; height: 100% !important; object-fit: cover; }
+.hint { display: none; position: fixed; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: #111a31dd; color: white; white-space: nowrap; }
+body.ar-active .panel { display: none; }
+body.ar-active #ar-container, body.ar-active .hint { display: block; }
