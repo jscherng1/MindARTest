@@ -13,7 +13,9 @@ button:disabled { opacity: .55; cursor: wait; }
 .target-card img { width: min(100%, 330px); display: block; margin: 0 auto 10px; border-radius: 8px; }
 .target-card small { color: #9ba8c5; }
 #ar-container { position: fixed; inset: 0; z-index: 1; display: none; }
-#ar-container video, #ar-container canvas { width: 100% !important; height: 100% !important; object-fit: cover; }
+#ar-container video, #ar-container canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+#ar-container video { z-index: 1; }
+#ar-container canvas { z-index: 2; pointer-events: none; }
 .hint { display: none; position: fixed; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: #111a31dd; color: white; white-space: nowrap; }
 body.ar-active .panel { display: none; }
 body.ar-active #ar-container, body.ar-active .hint { display: block; }
