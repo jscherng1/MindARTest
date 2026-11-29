@@ -1,5 +1,6 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { MindARThree } from 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 
 const startButton = document.querySelector('#startButton');
 const status = document.querySelector('#status');
@@ -39,7 +40,7 @@ async function startAR() {
   startButton.disabled = true;
   status.textContent = '正在啟動相機…';
   try {
-    mindar = new MindARThree({ container: document.querySelector('#ar-container'), imageTargetSrc: './assets/card.mind' });
+    mindar = new MindARThree({ container: document.querySelector('#ar-container'), imageTargetSrc: './assets/rose.mind' });
     const { renderer, scene, camera } = mindar;
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.position = 'absolute';
@@ -50,10 +51,21 @@ async function startAR() {
     const debugObject = createDebugObject();
     anchor.group.add(object);
     anchor.group.add(debugObject);
+    object.visible = false;
+    debugObject.visible = false;
+    const model = await new FBXLoader().loadAsync('./assets/Northern%20Soul%20Spin.fbx');
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.sub(center);
+    model.scale.setScalar(1.1 / Math.max(size.x, size.y, size.z));
+    model.position.y = .15;
+    anchor.group.add(model);
     anchor.onTargetFound = () => {
       anchor.group.visible = true;
       object.visible = true;
       debugObject.visible = true;
+      model.visible = true;
       hint.textContent = '已辨識！紅色方塊與 3D 物件應該出現在圖片上';
     };
     anchor.onTargetLost = () => { hint.textContent = '將鏡頭對準測試圖片'; };
@@ -62,6 +74,7 @@ async function startAR() {
     status.textContent = 'AR 已啟動';
     renderer.setAnimationLoop((time) => {
       object.userData.animate(time);
+      model.rotation.y = time * .0006;
       renderer.render(scene, camera);
     });
   } catch (error) {
